@@ -8,7 +8,6 @@ TileArt Vision is a computer vision project that detects traditional Ottoman til
 <tr>
 <td align="center" width="33%"><b>1. Home</b><br><img src="screenshots/TileArt-1.png" width="260"></td>
 <td align="center" width="33%"><b>2. Upload &amp; analyze</b><br><img src="screenshots/TileArt-3.png" width="260"></td>
-<td align="center" width="33%"><b>3. Result</b><br><img src="screenshots/TileArt-2.png" width="260"></td>
 </tr>
 </table>
 
