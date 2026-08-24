@@ -76,7 +76,21 @@ html, body, [class*="css"] { font-family: 'Inter', -apple-system, sans-serif; }
 [data-testid="stFileUploaderDropzone"]:hover { border-color: var(--turquoise); }
 
 /* GÖRSEL ÖNİZLEME */
+.preview-body { display: flex; flex-direction: column; align-items: center; }
+.preview-body [data-testid="stImage"] { max-width: 420px; margin: 0 auto; }
+.preview-body [data-testid="stImage"] img { border-radius: 10px; }
+.preview-body .stButton { width: 100%; max-width: 420px; }
 .preview-caption { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 0.5rem; }
+
+/* MOBİL */
+@media (max-width: 640px) {
+    .hero-wrap { padding: 2.25rem 1rem 1.5rem 1rem; }
+    .hero-title { font-size: 1.85rem; }
+    .hero-subtitle { font-size: 0.95rem; }
+    .panel-body { padding: 1.25rem 1.35rem; }
+    .motif-name { font-size: 1.3rem; }
+    .footer-cols { gap: 1.5rem; }
+}
 
 /* BUTON */
 .stButton > button {
@@ -229,13 +243,11 @@ st.markdown('</div></div>', unsafe_allow_html=True)
 if uploaded_file:
     image = Image.open(uploaded_file)
 
-    st.markdown('<div class="panel"><div class="panel-accent"></div><div class="panel-body">', unsafe_allow_html=True)
-    col_l, col_img, col_r = st.columns([1, 2, 1])
-    with col_img:
-        st.image(image, use_container_width=True)
-        st.markdown('<div class="preview-caption">Yüklenen görsel</div>', unsafe_allow_html=True)
-        st.write("")
-        analyze_clicked = st.button("🔍 Analiz Et", use_container_width=True)
+    st.markdown('<div class="panel"><div class="panel-accent"></div><div class="panel-body preview-body">', unsafe_allow_html=True)
+    st.image(image, use_container_width=True)
+    st.markdown('<div class="preview-caption">Yüklenen görsel</div>', unsafe_allow_html=True)
+    st.write("")
+    analyze_clicked = st.button("🔍 Analiz Et", use_container_width=True)
     st.markdown('</div></div>', unsafe_allow_html=True)
 
     if analyze_clicked:
@@ -294,16 +306,6 @@ st.markdown("""
                 anlamlarının dijital ortamda aktarılmasını amaçlamaktadır.
             </div>
         </div>
-        <div class="footer-col">
-            <div class="footer-title">Ekip</div>
-            <div class="footer-names">
-                Begüm Alakuş<br>
-                Nisa Çibik<br>
-                Melike Arslan<br>
-                Şevval Başkan<br>
-                Berkce Cebeci
-            </div>
-        </div>
-    </div>
+       
 </div>
 """, unsafe_allow_html=True)

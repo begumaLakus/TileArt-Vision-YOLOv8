@@ -1,6 +1,16 @@
 # TileArt Vision — Ottoman Tile Motif Recognition
 
-TileArt Vision is a computer vision project that detects traditional Ottoman tile (çini) motifs in images using a fine-tuned YOLOv8 model, wrapped in a simple Streamlit web app. Upload a photo of a tile and the app identifies the motif and shows its cultural meaning.
+TileArt Vision is a computer vision project that detects traditional Ottoman tile (çini) motifs in images using a fine-tuned YOLOv8 model, wrapped in a Streamlit web app. Upload a photo of a tile and the app identifies the motif and tells its story: symbolism, historical origin, and where it's typically seen.
+
+## Screenshots
+
+<table>
+<tr>
+<td align="center" width="33%"><b>1. Home</b><br><img src="screenshots/TileArt-1.png" width="260"></td>
+<td align="center" width="33%"><b>2. Upload &amp; analyze</b><br><img src="screenshots/TileArt-3.png" width="260"></td>
+<td align="center" width="33%"><b>3. Result</b><br><img src="screenshots/TileArt-2.png" width="260"></td>
+</tr>
+</table>
 
 ## Detected motifs
 
@@ -13,6 +23,19 @@ The model is trained to recognize four motif classes:
 | `cintemani` | Çintemânî — a power/sovereignty symbol of Central Asian origin |
 | `smbl` | Hyacinth |
 
+## How it works
+
+```mermaid
+flowchart LR
+    A[User uploads<br/>a tile image] --> B[Streamlit app<br/>app.py]
+    B --> C[YOLOv8 inference<br/>runs/detect/train/weights/best.pt]
+    C --> D[Detected motif classes<br/>+ confidence scores]
+    D --> E[Cultural info lookup<br/>symbolism, history, locations]
+    E --> F[Result cards<br/>rendered in the UI]
+```
+
+The Streamlit app (`app.py`) loads a YOLOv8 model fine-tuned on a 4-class tile motif dataset (`train_model.py`, see below). Each uploaded image is run through the model with `model.predict()`; every detected class is matched against a small dictionary of curated cultural content and rendered as a result card, with the model's confidence shown alongside it. `detect_model.py` provides the same detection step as a standalone CLI tool, independent of the web app.
+
 ## Project structure
 
 ```
@@ -22,6 +45,7 @@ The model is trained to recognize four motif classes:
 ├── detect_model.py                 # CLI script for running detection on a single image
 ├── data.yaml                       # YOLO dataset config (class names, split paths)
 ├── requirements.txt                # Python dependencies
+├── screenshots/                    # Screenshots used in this README
 ├── README.dataset.txt              # Dataset export info (from Roboflow)
 ├── README.roboflow.txt             # Dataset license/attribution (from Roboflow)
 └── runs/detect/train/weights/
@@ -33,7 +57,7 @@ The model is trained to recognize four motif classes:
 ### 1. Clone and install dependencies
 
 ```bash
-git clone <this-repo-url>
+git clone https://github.com/begumaLakus/TileArt-Vision-YOLOv8.git
 cd TileArt-Vision-YOLOv8
 python -m venv .venv
 source .venv/bin/activate    # on Windows: .venv\Scripts\activate
