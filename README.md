@@ -13,6 +13,7 @@ TileArt Vision is a computer vision project that detects traditional Ottoman til
 </table>
 </div>
 
+
 ## Detected motifs
 
 The model is trained to recognize four motif classes:

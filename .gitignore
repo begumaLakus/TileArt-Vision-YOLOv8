@@ -210,6 +210,9 @@ __marimo__/
 # Project-specific (TileArt Vision)
 # ==================================================
 
+# Temporary git bundle files (used only to transfer commit history, not part of the project)
+*.bundle
+
 # Virtual environment
 .venv/
 
